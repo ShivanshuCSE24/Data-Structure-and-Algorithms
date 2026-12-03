@@ -1,25 +1,26 @@
 class Solution {
 
-    public boolean dfs(char[][] board, String word, int r, int c, int idx){
+    public boolean dfs(char[][] board, String word, int r, int c, int k){
 
-        if(idx == word.length()) return true;
+        if(k == word.length()) return true;
 
         if(r < 0 || c < 0 || r >= board.length|| c >= board[0].length){
             return false;
         }
 
-        if(board[r][c] != word.charAt(idx)){
+        if(board[r][c] != word.charAt(k)){
             return false;
         }
         char temp = board[r][c];
         board[r][c]= '-';
         boolean found = 
-            dfs(board, word, r - 1, c, idx + 1) ||
-            dfs(board, word, r + 1, c, idx + 1) ||
-            dfs(board, word, r, c - 1, idx + 1) ||
-            dfs(board, word, r, c + 1, idx + 1);
+            dfs(board, word, r - 1, c, k + 1) ||
+            dfs(board, word, r + 1, c, k + 1) ||
+            dfs(board, word, r, c - 1, k + 1) ||
+            dfs(board, word, r, c + 1, k + 1);
 
         board[r][c] = temp;
+        //System.out.print(temp);
 
         return found;
     }
