@@ -6,13 +6,13 @@ class Solution {
         Arrays.sort(g);
         Arrays.sort(s);
 
-        int maxNum = 0;
+        int count = 0;
         int cookieIndex = len - 1;
         int childIndex = g.length - 1;
 
         while(cookieIndex >= 0 && childIndex >=0){
             if(s[cookieIndex] >= g[childIndex]){
-                maxNum++;
+                count++;
                 cookieIndex--;
                 childIndex--;
             }
@@ -21,6 +21,6 @@ class Solution {
             }
         }
 
-        return maxNum;
+        return count;
     }
 }
